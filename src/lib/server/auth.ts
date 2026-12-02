@@ -10,11 +10,11 @@ import { getOidcConfig } from '$lib/server/config'
 import { isDemoModeEnabled } from '$lib/server/demo'
 import { claimOidcSubject } from '$lib/server/oidc-access'
 
-type AuthInstance = ReturnType<typeof betterAuth>
+type AuthInstance = Awaited<ReturnType<typeof createAuth>>
 
 let _auth: AuthInstance | null = null
 
-async function createAuth(): Promise<AuthInstance> {
+async function createAuth() {
   if (isDemoModeEnabled()) {
     throw new Error('better-auth is disabled in demo mode')
   }
