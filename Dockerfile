@@ -19,6 +19,8 @@ RUN DATABASE_URL=postgres://build:build@localhost:5432/build \
 
 # ── runtime stage ──────────────────────────────────────────────────────────────
 FROM base AS runtime
+
+RUN apk upgrade --no-cache
 WORKDIR /app
 COPY package.json ./
 COPY drizzle.config.ts ./
